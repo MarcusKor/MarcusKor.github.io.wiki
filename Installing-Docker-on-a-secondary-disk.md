@@ -5,7 +5,10 @@ This is a way to secure and stabilize space for a separate Docker image containe
 
 * ### HowTo
 ```
-C:\> start /w "" "Docker Desktop Installer.exe" install -accept-license  --installation-dir=<Installation path> --wsl-default-data-root=<Installation path of docker images for wsl>  --windows-default-data-root=<Installation path of docker images for windows>
+C:\> start /w "" "Docker Desktop Installer.exe" install -accept-license \
+ --installation-dir=<Installation path> \
+ --wsl-default-data-root=<Installation path of docker images for wsl> \
+ --windows-default-data-root=<Installation path of docker images for windows>
 ```
 ***
 
