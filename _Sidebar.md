@@ -1,4 +1,4 @@
-# My Sidebar
+# MarcusKor private wiki.
 * [Home](Home)
 * [Documentation](Documentation)
 * [Getting Started](Getting-Started)
