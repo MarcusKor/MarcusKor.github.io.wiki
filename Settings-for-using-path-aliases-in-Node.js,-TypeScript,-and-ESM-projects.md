@@ -1,3 +1,10 @@
+## Summary
+* Node.js doesn’t understand TS/Webpack aliases by default.
+* For TypeScript, use tsconfig-paths.
+* For CommonJS, use module-alias.
+* For ESM, use "imports" in package.json.
+
+## Important
 ### To write and compile a program in ECMAScript, set the type to module.
 **[NOTE]** In ESM mode ("type": "module" in package.json), you can’t use --require like in CommonJS.
 > **package.json**
