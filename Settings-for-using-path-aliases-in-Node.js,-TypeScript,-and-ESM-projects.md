@@ -1,4 +1,5 @@
 ### To write and compile a program in ECMAScript, set the type to module.
+**[NOTE]** In ESM mode ("type": "module" in package.json), you can’t use --require like in CommonJS.
 > **package.json**
 > ```
 > {
