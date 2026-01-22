@@ -3,6 +3,10 @@
 * For TypeScript, use tsconfig-paths.
 * For CommonJS, use module-alias.
 * For ESM, use "imports" in package.json.
+* Aliases must start with # in "imports" for Node.js native support.
+* You must include the file extension (.js, .mjs, .ts) in imports.
+* Works in production without any build step.
+* If you want TypeScript + ESM, you can still use "imports" in package.json and set "module": "ESNext" in tsconfig.json.
 
 ## Important
 ### To write and compile a program in ECMAScript, set the type to module.
