@@ -21,7 +21,7 @@
 >   "scripts": {
 >     "build": "tsc -p tsconfig.paths.json && tsc-alias -p tsconfig.paths.json",
 >     "start": "node --enable-source-maps dist/index.js",
->     "dev": "node --trace-deprecation --import ./ts-node-register.ts src/index.ts"
+>     "dev": "node --trace-deprecation --trace-warnings --import ./ts-node-register.js src/index.ts"
 >   },
 >   "keywords": [],
 >   "author": "",
@@ -69,24 +69,11 @@
 >     }
 >   },
 >   "compilerOptions": {
->     // "rootDir": "./src",
+>     "rootDir": "./src",
 >     "baseUrl": "./src",
 >     "paths": {
->       "@utils/*": ["utils/*"],
->       "@models/*": ["models/*"],
->       "@controllers/*": ["controllers/*"],
->       "@middlewares/*": ["middlewares/*"],
->       "@services/*": ["services/*"],
->       "@config/*": ["config/*"],
->       "@routes/*": ["routes/*"],
->       "@views/*": ["views/*"],
->       "@interfaces/*": ["interfaces/*"],
->       "@helpers/*": ["helpers/*"],
->       "@types/*": ["types/*"],
->       "@validators/*": ["validators/*"],
->       "@constants/*": ["constants/*"],
->       "@database/*": ["database/*"],
->       "@tests/*": ["tests/*"]
+>       "#root/*": ["*"],
+>       "#utils/*": ["utils/*"],
 >     },
 >     "outDir": "./dist"
 >   },
