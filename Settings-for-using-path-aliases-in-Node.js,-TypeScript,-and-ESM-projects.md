@@ -10,7 +10,9 @@
 
 ## Important
 ### To write and compile a program in ECMAScript, set the type to module.
-**[NOTE]** In ESM mode ("type": "module" in package.json), you can’t use --require like in CommonJS.
+**[NOTE]**
+* In ESM mode ("type": "module" in package.json), you can’t use --require like in CommonJS.
+* In Node.js, we use ESM imports, so we set up a path alias.
 > **package.json**
 > ```
 > {
@@ -58,14 +60,14 @@
 > ```
 
 ### Configure ts-node to compile and debug TypeScript, and use aliases for the relative project path.
+**[NOTE]**
+* Set up a path alias for use in TypeScript.
 > tsconfig.paths.json
 > ```
 > {
 >   "extends": "./tsconfig.json",
 >   "ts-node": {
 >     "esm": true,
->     "experimentalSpecifierResolution": "node",
->     "require": ["tsconfig-paths/register"],
 >     "transpileOnly": true,
 >     "files": true,
 >     "compilerOptions": {
