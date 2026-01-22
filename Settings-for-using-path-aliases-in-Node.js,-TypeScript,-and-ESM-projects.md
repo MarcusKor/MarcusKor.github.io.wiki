@@ -104,6 +104,12 @@
 **[NOTE]**
 * In ESM, you must include .js in the import path, even in TypeScript.
 * TypeScript will resolve it correctly during compilation.
+> src/utils/helper.ts
+> ```
+> export function sayHello(name: string): void {
+>   console.log(`Hello, ${name}!`);
+> }
+> ```
 > src/index.ts
 > ```
 > import { sayHello } from '#utils/helper.js';
