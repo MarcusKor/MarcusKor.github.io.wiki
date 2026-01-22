@@ -6,4 +6,4 @@
 
   * [WebApp]
     * [Node.js]
-      * [Settings for using path aliases in Node.js, TypeScript, and ESM projects]
+      * [Settings for using path aliases in Node.js, TypeScript, and ESM projects](https://github.com/MarcusKor/MarcusKor.github.io/wiki/Settings-for-using-path-aliases-in-Node.js,-TypeScript,-and-ESM-projects)
