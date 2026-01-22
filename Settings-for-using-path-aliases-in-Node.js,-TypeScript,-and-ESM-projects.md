@@ -33,6 +33,10 @@
 >     "tsc-alias": "^1.8.16",
 >     "tsconfig-paths": "^4.2.0",
 >     "typescript": "^5.9.3"
+>   },
+>   "imports": {
+>     "#root/*": "./dist/*",
+>     "#utils/*": "./dist/utils/*"
 >   }
 > }
 > ```
