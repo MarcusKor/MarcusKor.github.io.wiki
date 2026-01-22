@@ -8,6 +8,10 @@
 * Works in production without any build step.
 * If you want TypeScript + ESM, you can still use "imports" in package.json and set "module": "ESNext" in tsconfig.json.
 
+## Why this works
+* "module": "ESNext" and "moduleResolution": "NodeNext" -> ensures TS compiles to ESM-compatible code.
+* "paths" matches "imports" in package.json for editor IntelliSense.
+
 ## Important
 ### To write and compile a program in ECMAScript, set the type to module.
 **[NOTE]**
@@ -95,3 +99,14 @@
 > import { pathToFileURL } from 'node:url';
 > register('ts-node/esm', pathToFileURL('./'));
 > ```
+
+### Import relative path module with path alias in TypeScript
+**[NOTE]**
+* In ESM, you must include .js in the import path, even in TypeScript.
+* TypeScript will resolve it correctly during compilation.
+> src/index.ts
+> ```
+> import { sayHello } from '#utils/helper.js';
+> sayHello('TypeScript + ESM + Aliases');
+> ```
+
