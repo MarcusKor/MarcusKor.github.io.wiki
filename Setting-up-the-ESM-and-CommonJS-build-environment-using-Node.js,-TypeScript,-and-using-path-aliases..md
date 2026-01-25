@@ -9,17 +9,10 @@
 * If you want TypeScript + ESM, you can still use "imports" in package.json and set "module": "NodeNext" in tsconfig.json.
 
 **[INFORMATION]**
+* To write and compile a program in ECMAScript, set the type to module.
 * Node.js + TypeScript + ESM + path aliases 
-
-## Why this works
-* "module": "ESNext" and "moduleResolution": "NodeNext" -> ensures TS compiles to ESM-compatible code.
-* "paths" matches "imports" in package.json for editor IntelliSense.
-
-## Important
-### To write and compile a program in ECMAScript, set the type to module.
-**[NOTE]**
 * In ESM mode ("type": "module" in package.json), you can’t use --require like in CommonJS.
-* In Node.js, we use ESM imports, so we set up a path alias.
+
 > **package.json**
 > ```
 > {
@@ -65,7 +58,6 @@
 > }
 > ```
 
-### In TypeScript, set module and moduleResolution to NodeNext and specify a path alias.
 > **tsconfig.json**
 > ```
 > {
@@ -115,8 +107,7 @@
 > }
 > ```
 
-### Settings for compiling ESM style script code.
-> tsconfig.esm.json
+> **tsconfig.esm.json**
 > ```
 > {
 >   "extends": "./tsconfig.json",
@@ -128,8 +119,7 @@
 > }
 > ```
 
-### Settings for compiling CommonJS style script code.
-> tsconfig.cjs.json
+> **tsconfig.cjs.json**
 > ```
 > {
 >   "extends": "./tsconfig.json",
@@ -140,11 +130,10 @@
 > }
 > ```
 
-### Import relative path module with path alias in TypeScript
-**[NOTE]**
-* In ESM, you must include .js in the import path, even in TypeScript.
-* TypeScript will resolve it correctly during compilation.
-> src/services/userService.ts
+> **[NOTE]**
+> * In ESM, you must include .js in the import path, even in TypeScript.
+> * TypeScript will resolve it correctly during compilation.
+> **src/services/userService.ts**
 > ```
 > import { log } from '@utils/logger.js';
 > export function getUser(id: number) {
@@ -152,13 +141,13 @@
 >   return { id, name: 'John Doe' };
 > }
 >```
-> src/utils/logger.ts
+> **src/utils/logger.ts**
 > ```
 > export function log(message: string) {
 >   console.log(`[LOG] ${message}`);
 > }
 > ```
-> src/index.ts
+> **src/index.ts**
 > ```
 > import { getUser } from '@services/userService.js';
 > console.log(getUser(1));
