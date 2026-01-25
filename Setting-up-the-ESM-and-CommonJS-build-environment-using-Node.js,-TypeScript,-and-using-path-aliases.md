@@ -97,8 +97,7 @@
 >     // File Layout
 >     "baseUrl": "./src",
 >     "paths": {
->       "@utils/*": ["utils/*"],
->       "@services/*": ["services/*"]
+>       "@/*": ["*"]
 >     }
 >   },
 >   "include": ["src/**/*"],
