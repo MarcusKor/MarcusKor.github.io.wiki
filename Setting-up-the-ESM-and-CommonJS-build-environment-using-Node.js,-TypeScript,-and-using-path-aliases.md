@@ -38,7 +38,6 @@
 >     "build:esm": "tsc -p tsconfig.esm.json",
 >     "build": "npm run build:cjs && npm run build:esm",
 >     "postbuild": "tsc-alias -p tsconfig.cjs.json && tsc-alias -p tsconfig.esm.json",
->     "deploy": "node scripts/copy-extra.ts",
 >     "start:cjs": "node --enable-source-maps dist/cjs/index.js",
 >     "start:esm": "node --enable-source-maps dist/esm/index.js",
 >     "start": "npm run start:cjs && npm run start:esm"
