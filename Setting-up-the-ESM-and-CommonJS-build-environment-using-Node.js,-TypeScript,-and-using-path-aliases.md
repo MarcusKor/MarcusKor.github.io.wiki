@@ -34,12 +34,11 @@
 >     "clear": "rimraf dist node_modules",
 >     "dev": "tsx ./src",
 >     "dev:watch": "nodemon --exec \"tsx ./src\"",
->     "build:cjs": "tsc -p tsconfig.cjs.json",
->     "build:esm": "tsc -p tsconfig.esm.json",
+>     "build:cjs": "npm pkg set type=\"commonjs\" && tsc -p tsconfig.cjs.json && tsc-alias -p tsconfig.cjs.json",
+>     "build:esm": "npm pkg set type=\"module\" && tsc -p tsconfig.esm.json && tsc-alias -p tsconfig.esm.json",
 >     "build": "npm run build:cjs && npm run build:esm",
->     "postbuild": "tsc-alias -p tsconfig.cjs.json && tsc-alias -p tsconfig.esm.json",
->     "start:cjs": "node --enable-source-maps dist/cjs/index.js",
->     "start:esm": "node --enable-source-maps dist/esm/index.js",
+>     "start:cjs": "npm pkg set type=\"commonjs\" && node --enable-source-maps dist/cjs/index.js",
+>     "start:esm": "npm pkg set type=\"module\" && node --enable-source-maps dist/esm/index.js",
 >     "start": "npm run start:cjs && npm run start:esm"
 >   },
 >   "keywords": [],
@@ -86,7 +85,6 @@
 >     // Recommended Options
 >     "strict": true,
 >     "jsx": "react-jsx",
->     "verbatimModuleSyntax": true,
 >     "isolatedModules": true,
 >     "noUncheckedSideEffectImports": true,
 >     "moduleDetection": "force",
@@ -112,7 +110,8 @@
 >   "compilerOptions": {
 >     "module": "NodeNext",
 >     "moduleResolution": "NodeNext",
->     "outDir": "./dist/esm"
+>     "outDir": "./dist/esm",
+>     "verbatimModuleSyntax": true
 >   }
 > }
 > ```
@@ -123,7 +122,8 @@
 >   "extends": "./tsconfig.json",
 >   "compilerOptions": {
 >     "module": "ESNext",
->     "outDir": "./dist/cjs"
+>     "outDir": "./dist/cjs",
+>     "verbatimModuleSyntax": false
 >   }
 > }
 > ```
