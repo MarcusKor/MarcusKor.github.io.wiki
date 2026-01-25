@@ -6,4 +6,4 @@
 
   * [WebApp]
     * [Node.js]
-      * [Setting up the ESM and CommonJS build environment using Node.js, TypeScript, and using path aliases](https://github.com/MarcusKor/MarcusKor.github.io/wiki/Setting-up-the-ESM-and-CommonJS-build-environment-using-Node.js,-TypeScript,-and-using-path-aliases.)
+      * [Setting up the ESM and CommonJS build environment using Node.js, TypeScript, and using path aliases](https://github.com/MarcusKor/MarcusKor.github.io/wiki/Setting-up-the-ESM-and-CommonJS-build-environment-using-Node.js,-TypeScript,-and-using-path-aliases)
