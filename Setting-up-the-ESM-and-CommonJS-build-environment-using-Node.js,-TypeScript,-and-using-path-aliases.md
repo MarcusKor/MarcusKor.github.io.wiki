@@ -133,7 +133,7 @@
 > * TypeScript will resolve it correctly during compilation.
 > **src/services/userService.ts**
 > ```
-> import { log } from '@utils/logger.js';
+> import { log } from '@/utils/logger.js';
 > export function getUser(id: number) {
 >   log(`Fetching user with id: ${id}`);
 >   return { id, name: 'John Doe' };
@@ -147,7 +147,7 @@
 > ```
 > **src/index.ts**
 > ```
-> import { getUser } from '@services/userService.js';
+> import { getUser } from '@/services/userService.js';
 > console.log(getUser(1));
 > ```
 
