@@ -30,16 +30,18 @@
 >     }
 >   },
 >   "scripts": {
+>     "clear": "rimraf node_modules dist",
 >     "init": "npm install && npm run build && npm run start",
->     "clear": "rimraf dist node_modules",
->     "dev": "tsx ./src",
->     "dev:watch": "nodemon --exec \"tsx ./src\"",
 >     "build:cjs": "npm pkg set type=\"commonjs\" && tsc -p tsconfig.cjs.json && tsc-alias -p tsconfig.cjs.json",
 >     "build:esm": "npm pkg set type=\"module\" && tsc -p tsconfig.esm.json && tsc-alias -p tsconfig.esm.json",
 >     "build": "npm run build:cjs && npm run build:esm",
->     "start:cjs": "npm pkg set type=\"commonjs\" && node --enable-source-maps dist/cjs/index.js",
->     "start:esm": "npm pkg set type=\"module\" && node --enable-source-maps dist/esm/index.js",
->     "start": "npm run start:cjs && npm run start:esm"
+>     "dev": "tsx watch --import ./alias-loader.mjs src/index.ts",
+>     "start:cjs": "npm pkg set type=\"commonjs\" && tsx --import ./alias-loader.mjs src/index.js",
+>     "start:esm": "npm pkg set type=\"module\" && tsx --import ./alias-loader.mjs src/index.js",
+>     "start": "npm run start:cjs && npm run start:esm",
+>     "serve:cjs": "npm pkg set type=\"commonjs\" && node dist/cjs/index.js",
+>     "serve:esm": "npm pkg set type=\"module\" && node dist/esm/index.js",
+>     "serve": "npm run serve:cjs && npm run serve:esm"
 >   },
 >   "keywords": [],
 >   "author": "IL HWAN JEONG (Marcus)",
