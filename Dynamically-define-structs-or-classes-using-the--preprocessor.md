@@ -1,3 +1,5 @@
+Most software development toolkits and classic development tools use preprocessor macros as dynamic generation tools to implement user-defined objects. These macros and tools significantly reduce the work involved in code generation, modification, interoperability, and refactoring for programs.
+
 ```
 #include <iostream>
 #include <string>
