@@ -5,27 +5,26 @@ This configuration encompasses both the internal network (on-premises) and the e
 User·Groupware → Git·CI/CD → Docker·Kubernetes·Argo CD → Monitoring·Registry·File Server.
 
 ### Common Framework for the Overall Structure
-Basic Flow Common to All Languages:
-
-Git Push (Feature Branch)
-CI: Build + Test + Static Analysis
-Create Artifact (Package or Docker Image)
-Deploy to Staging Environment
-Deploy to Production Environment After Approval (GitOps or CD)
+**Basic Flow Common to All Languages:**
+# Git Push (Feature Branch)
+# CI: Build + Test + Static Analysis
+# Create Artifact (Package or Docker Image)
+# Deploy to Staging Environment
+# Deploy to Production Environment After Approval (GitOps or CD)
 
 ### Java / Spring CI/CD Pipeline
 **Package Manager:** Maven / Gradle
 **Major Operating System:** Linux
 **Pipeline Stages:**
-  1. Checkout
-  2. Install JDK
-  3. Install Dependencies (Maven/Gradle)
-  4. Build
-  5. Test (Unit + Integration)
-  6. Analyze Code (SonarQube, etc.)
-  7. Package JAR/WAR
-  8. Build Docker Image and Push to Registry
-  9. Deploy to Kubernetes/Server (Argo CD or CD Script)
+# Checkout
+# Install JDK
+# Install Dependencies (Maven/Gradle)
+# Build
+# Test (Unit + Integration)
+# Analyze Code (SonarQube, etc.)
+# Package JAR/WAR
+# Build Docker Image and Push to Registry
+# Deploy to Kubernetes/Server (Argo CD or CD Script)
 
 ### Rust CI/CD Pipeline
 **Package Manager:** Cargo
