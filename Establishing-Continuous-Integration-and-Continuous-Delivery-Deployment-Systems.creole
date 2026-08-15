@@ -30,71 +30,71 @@ User·Groupware → Git·CI/CD → Docker·Kubernetes·Argo CD → Monitoring·R
 **Package Manager:** Cargo
 **Main OS:** Linux + macOS + Windows
 **Pipeline Steps:**
-  1. Checkout
-  2. Install Rust toolchain (rustup)
-  3. Build Cargo
-  4. Test Cargo
-  5. Lint (clippy)
-  6. Build Binary
-  7. Build Docker Image
-  8. Registry push
-  9. Deploy (Kubernetes or bare metal)
+# Checkout
+# Install Rust toolchain (rustup)
+# Build Cargo
+# Test Cargo
+# Lint (clippy)
+# Build Binary
+# Build Docker Image
+# Registry push
+# Deploy (Kubernetes or bare metal)
 
 ### C++ CI/CD Pipeline
 **Package Manager:** vcpkg / Conan
 **Main OS:** Windows + Linux
 **Pipeline Stages:**
-  1. Checkout
-  2. Compiler Setup (MSVC / gcc / clang)
-  3. Install Dependencies with vcpkg/Conan
-  4. CMake configure + build
-  5. Testing (ctest, etc.)
-  6. Code Analysis (cppcheck, clang-tidy)
-  7. Binary/Library Packaging
-  8. Create Docker Image or Installer
-  9. Deployment (suitable for server/client environments)
+# Checkout
+# Compiler Setup (MSVC / gcc / clang)
+# Install Dependencies with vcpkg/Conan
+# CMake configure + build
+# Testing (ctest, etc.)
+# Code Analysis (cppcheck, clang-tidy)
+# Binary/Library Packaging
+# Create Docker Image or Installer
+# Deployment (suitable for server/client environments)
 
 ### C# / .NET CI/CD Pipeline
 **Package Manager:** NuGet
 **Main OS:** Windows + Linux
 **Pipeline Stages:**
-  1. Checkout
-  2. Install .NET SDK
-  3. dotnet restore (NuGet)
-  4. dotnet build
-  5. dotnet test
-  6. Code Analysis (SonarQube, Roslyn analyzers)
-  7. Publish (self-contained or framework-dependent)
-  8. Docker Image Build
-  9. Deployment (IIS, Kestrel, Kubernetes, Azure, etc.)
+# Checkout
+# Install .NET SDK
+# dotnet restore (NuGet)
+# dotnet build
+# dotnet test
+# Code Analysis (SonarQube, Roslyn analyzers)
+# Publish (self-contained or framework-dependent)
+# Docker Image Build
+# Deployment (IIS, Kestrel, Kubernetes, Azure, etc.)
 
 ### Node.js / JavaScript CI/CD Pipeline
 **Package Manager:** npm / pnpm / yarn
 **Primary OS:** Linux
 **Pipeline Stages:**
-  1. Checkout
-  2. Set Node.js Version
-  3. Install npm/pnpm/yarn
-  4. Lint (ESLint, etc.)
-  5. Test (Jest, Mocha, etc.)
-  6. Build (Webpack, Vite, etc.)
-  7. Generate Static Files or Server Bundle
-  8. Build Docker Image
-  9. Deployment (Kubernetes, Server, CDN)
+# Checkout
+# Set Node.js Version
+# Install npm/pnpm/yarn
+# Lint (ESLint, etc.)
+# Test (Jest, Mocha, etc.)
+# Build (Webpack, Vite, etc.)
+# Generate Static Files or Server Bundle
+# Build Docker Imag
+# Deployment (Kubernetes, Server, CDN
 
-### Python CI/CD Pipeline
-**Package Manager:** pip / poetry / conda
-**Primary OS:** Linux
-**Pipeline Stages:**
-  1. Checkout
-  2. Set Python Version
-  3. Create Virtual Environment
-  4. Install Dependencies via requirements/poetry/conda
-  5. Test (pytest, etc.)
-  6. Lint (flake8, black, mypy etc.
-  7. Packaging (wheel, Docker image)
-  8. Registry push
-  9. Deployment (Server, Kubernetes, Lambda, etc.)
+### Python CI/CD Pipelin
+**Package Manager:** pip / poetry / cond
+**Primary OS:** Linu
+**Pipeline Stages:*
+# Checkou
+# Set Python Version
+# Create Virtual Environment
+# Install Dependencies via requirements/poetry/conda
+# Test (pytest, etc.)
+# Lint (flake8, black, mypy etc.
+# Packaging (wheel, Docker image)
+# Registry push
+# Deployment (Server, Kubernetes, Lambda, etc.)
 
 **Branch Strategy:** main / develop / feature/*
 **Mandatory CI passing based on PR standards**
