@@ -100,3 +100,39 @@ Branch Strategy: main / develop / feature/*
 Mandatory CI passing based on PR standards
 Automatic deployment from staging; deployment to production requires approval
 All deployments are recorded in Git (GitOps mindset)
+
+Strategies for Utilizing Language and OS-Specific Package Managers in DevOps & CI/CD
+
+Considering the entire enterprise environment, the following combination is the most stable. 
+
+1) Package managers specific to development languages ​​are used during the build phase
+Java → Maven/Gradle
+Rust → Cargo
+C++ → vcpkg/Conan
+C# → NuGet
+Python → pip
+Node.js → npm/pnpm/yarn
+
+2) OS package managers are used for build machine initialization
+Windows → winget + Chocolatey
+Linux → apt/yum/dnf
+macOS → Homebrew
+
+3) Utilizing local repositories
+npm cache
+pip cache
+Maven local repo
+Cargo registry mirror
+Docker registry mirror
+
+4) Remote Deployment
+Kubernetes + Argo CD
+Docker Registry
+GitOps-based automation
+
+5) Remote Debugging
+Java → IntelliJ remote
+Rust/C++ → gdbserver
+C# → Visual Studio remote
+Node.js → DevTools
+Python → debugpy
