@@ -1,7 +1,5 @@
 Git + GitHub Enterprise (or GitLab) + Argo CD + Kubernetes + Language-specific package managers + OS package managers.
-
 This configuration encompasses both the internal network (on-premises) and the external cloud (remote location), and enables complete automation from local development → internal build → external deployment → remote debugging.
-
 User·Groupware → Git·CI/CD → Docker·Kubernetes·Argo CD → Monitoring·Registry·File Server.
 
 ### Common Framework for the Overall Structure
@@ -25,3 +23,113 @@ User·Groupware → Git·CI/CD → Docker·Kubernetes·Argo CD → Monitoring·R
 # Package JAR/WAR
 # Build Docker Image and Push to Registry
 # Deploy to Kubernetes/Server (Argo CD or CD Script)
+
+### Rust CI/CD Pipeline
+**Package Manager:** Cargo
+**Main OS:** Linux + macOS + Windows
+**Pipeline Steps:**
+# Checkout
+# Install Rust toolchain (rustup)
+# Build Cargo
+# Test Cargo
+# Lint (clippy)
+# Build Binary
+# Build Docker Image
+# Registry push
+# Deploy (Kubernetes or bare metal)
+
+### C++ CI/CD Pipeline
+**Package Manager:** vcpkg / Conan
+**Main OS:** Windows + Linux
+**Pipeline Stages:**
+# Checkout
+# Compiler Setup (MSVC / gcc / clang)
+# Install Dependencies with vcpkg/Conan
+# CMake configure + build
+# Testing (ctest, etc.)
+# Code Analysis (cppcheck, clang-tidy)
+# Binary/Library Packaging
+# Create Docker Image or Installer
+# Deployment (suitable for server/client environments)
+
+### C# / .NET CI/CD Pipeline
+**Package Manager:** NuGet
+**Main OS:** Windows + Linux
+**Pipeline Stages:**
+# Checkout
+# Install .NET SDK
+# dotnet restore (NuGet)
+# dotnet build
+# dotnet test
+# Code Analysis (SonarQube, Roslyn analyzers)
+# Publish (self-contained or framework-dependent)
+# Docker Image Build
+# Deployment (IIS, Kestrel, Kubernetes, Azure, etc.)
+
+### Node.js / JavaScript CI/CD Pipeline
+**Package Manager:** npm / pnpm / yarn
+**Primary OS:** Linux
+**Pipeline Stages:**
+# Checkout
+# Set Node.js Version
+# Install npm/pnpm/yarn
+# Lint (ESLint, etc.)
+# Test (Jest, Mocha, etc.)
+# Build (Webpack, Vite, etc.)
+# Generate Static Files or Server Bundle
+# Build Docker Imag
+# Deployment (Kubernetes, Server, CDN
+
+### Python CI/CD Pipelin
+**Package Manager:** pip / poetry / cond
+**Primary OS:** Linu
+**Pipeline Stages:*
+# Checkou
+# Set Python Version
+# Create Virtual Environment
+# Install Dependencies via requirements/poetry/conda
+# Test (pytest, etc.)
+# Lint (flake8, black, mypy etc.
+# Packaging (wheel, Docker image)
+# Registry push
+# Deployment (Server, Kubernetes, Lambda, etc.)
+
+**Branch Strategy:** main / develop / feature/*
+**Mandatory CI passing based on PR standards**
+**Automatic deployment from staging;** deployment to production requires approval
+**All deployments are recorded in Git (GitOps mindset)**
+
+Strategies for Utilizing Language and OS-Specific Package Managers in DevOps & CI/CD
+Considering the entire enterprise environment, the following combination is the most stable. 
+
+### 1) Package managers specific to development languages ​​are used during the build phase
+* Java → Maven/Gradle
+* Rust → Cargo
+* C++ → vcpkg/Conan
+* C# → NuGet
+* Python → pip
+* Node.js → npm/pnpm/yarn
+
+### 2) OS package managers are used for build machine initialization
+* Windows → winget + Chocolatey
+* Linux → apt/yum/dnf
+* macOS → Homebrew
+
+### 3) Utilizing local repositories
+* npm cache
+* pip cache
+* Maven local repo
+* Cargo registry mirror
+* Docker registry mirror
+
+### 4) Remote Deployment
+* Kubernetes + Argo CD
+* Docker Registry
+* GitOps-based automation
+
+### 5) Remote Debugging
+* Java → IntelliJ remote
+* Rust/C++ → gdbserver
+* C# → Visual Studio remote
+* Node.js → DevTools
+* Python → debugpy
