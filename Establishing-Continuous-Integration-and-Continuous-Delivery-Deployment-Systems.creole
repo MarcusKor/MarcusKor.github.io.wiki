@@ -4,7 +4,7 @@ This configuration encompasses both the internal network (on-premises) and the e
 
 User·Groupware → Git·CI/CD → Docker·Kubernetes·Argo CD → Monitoring·Registry·File Server.
 
-Common Framework for the Overall Structure
+### Common Framework for the Overall Structure
 Basic Flow Common to All Languages:
 
 Git Push (Feature Branch)
