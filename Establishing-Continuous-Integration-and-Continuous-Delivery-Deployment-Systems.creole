@@ -4,13 +4,13 @@ This configuration encompasses both the internal network (on-premises) and the e
 
 User·Groupware → Git·CI/CD → Docker·Kubernetes·Argo CD → Monitoring·Registry·File Server.
 
-### Common Framework for the Overall Structure
+###Common Framework for the Overall Structure
 **Basic Flow Common to All Languages:**
-  1. Git Push (Feature Branch)
-  2. CI: Build + Test + Static Analysis
-  3. Create Artifact (Package or Docker Image)
-  4. Deploy to Staging Environment
-  5. Deploy to Production Environment After Approval (GitOps or CD)
+  # Git Push (Feature Branch)
+  # CI: Build + Test + Static Analysis
+  # Create Artifact (Package or Docker Image)
+  # Deploy to Staging Environment
+  # Deploy to Production Environment After Approval (GitOps or CD)
 
 ### Java / Spring CI/CD Pipeline
 **Package Manager:** Maven / Gradle
