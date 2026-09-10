@@ -1,4 +1,4 @@
-'''
+```
 CREATE OR REPLACE PROCEDURE pivot_split_table_group_gtt_cursor (
     p_table_name          IN  VARCHAR2,
     p_group_size          IN  NUMBER DEFAULT 10,
@@ -137,8 +137,8 @@ BEGIN
 
 END;
 /
-'''
-'''
+```
+```
 DECLARE
     v_group_no   NUMBER;
     v_total_rows NUMBER;
@@ -160,8 +160,8 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('묶음 행 수=' || v_group_rows);
 END;
 /
-'''
-'''
+```
+```
 DECLARE
     v_cur SYS_REFCURSOR;
     v_id NUMBER;
@@ -185,4 +185,4 @@ BEGIN
     END LOOP;
 END;
 /
-'''
+```
