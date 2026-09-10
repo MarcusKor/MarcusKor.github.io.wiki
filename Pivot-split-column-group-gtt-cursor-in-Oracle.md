@@ -1,7 +1,7 @@
 ```
 CREATE OR REPLACE PROCEDURE pivot_split_column_group_gtt_cursor (
     p_table_name          IN  VARCHAR2,
-    p_group_size          IN  NUMBER DEFAULT 10,
+    p_group_size          IN  NUMBER DEFAULT 10,   -- 컬럼 10개씩 묶기
     p_group_no_in         IN  NUMBER DEFAULT 1,
     p_columns             IN  VARCHAR2 DEFAULT NULL,
     p_group_no_out        OUT NUMBER,
@@ -27,7 +27,7 @@ BEGIN
     WHERE table_name = 'PIVOT_SPLIT_GTT_COL';
 
     --------------------------------------------------------------------
-    -- 2) GTT 자동 생성 (없으면 생성)
+    -- 2) GTT 자동 생성
     --------------------------------------------------------------------
     IF v_exists = 0 THEN
         EXECUTE IMMEDIATE '
@@ -40,14 +40,13 @@ BEGIN
     END IF;
 
     --------------------------------------------------------------------
-    -- 3) p_columns 처리
+    -- 3) p_columns 처리 (NULL → 전체 컬럼)
     --------------------------------------------------------------------
     IF p_columns IS NULL THEN
         SELECT LISTAGG(column_name, ',') WITHIN GROUP (ORDER BY column_id)
         INTO v_cols
         FROM user_tab_columns
         WHERE table_name = UPPER(p_table_name);
-
     ELSE
         IF TRIM(p_columns) IS NULL THEN
             RAISE_APPLICATION_ERROR(-20001, '지정된 컬럼이 없습니다.');
@@ -85,7 +84,7 @@ BEGIN
     ';
 
     --------------------------------------------------------------------
-    -- 5) 전체 row 수 계산
+    -- 5) 전체 컬럼 수(UNPIVOT 후 행 수)
     --------------------------------------------------------------------
     EXECUTE IMMEDIATE '
         SELECT COUNT(*) FROM (' || v_sql_unpivot || ')
@@ -95,19 +94,13 @@ BEGIN
     -- 6) 묶음 번호 처리
     --------------------------------------------------------------------
     IF p_group_no_in IS NULL THEN
-        IF p_total_rows > 0 THEN
-            p_group_no_out := 1;
-        ELSE
-            p_group_no_out := NULL;
-            p_group_rows   := 0;
-            RETURN;
-        END IF;
+        p_group_no_out := 1;
     ELSE
         p_group_no_out := p_group_no_in;
     END IF;
 
     --------------------------------------------------------------------
-    -- 7) 묶음 범위 계산
+    -- 7) 묶음 범위 계산 (컬럼 10개씩)
     --------------------------------------------------------------------
     v_start_row := (p_group_no_out - 1) * p_group_size + 1;
     v_end_row   := p_group_no_out * p_group_size;
@@ -146,24 +139,18 @@ END;
 ```
 ```
 DECLARE
-    v_group_no   NUMBER;
-    v_total_rows NUMBER;
-    v_group_rows NUMBER;
-    v_cur        SYS_REFCURSOR;
+    v_cur SYS_REFCURSOR;
 BEGIN
     pivot_split_column_group_gtt_cursor(
         p_table_name   => 'MY_TABLE',
-        p_group_size   => 5,
-        p_group_no_in  => NULL,
+        p_group_size   => 10,   -- 컬럼 10개씩 묶기
+        p_group_no_in  => 2,    -- 두 번째 묶음 (11~20번째 컬럼)
         p_columns      => NULL,
-        p_group_no_out => v_group_no,
-        p_total_rows   => v_total_rows,
-        p_group_rows   => v_group_rows,
+        p_group_no_out => :gno,
+        p_total_rows   => :tot,
+        p_group_rows   => :rows,
         p_cursor       => v_cur
     );
-
-    DBMS_OUTPUT.PUT_LINE('묶음 번호=' || v_group_no);
-    DBMS_OUTPUT.PUT_LINE('묶음 행 수=' || v_group_rows);
 END;
 /
 ```
